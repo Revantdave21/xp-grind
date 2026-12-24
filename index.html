@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GRINDXP — Chill Voice, Gaming XP & Level Server</title>
+<meta name="description" content="GRINDXP is a chill online gaming voice server. Talk, game, farm XP, climb ranks from Bronze to Legend, join voice sessions and level up together." />
+<style>
+  :root{
+    --bg:#0B0B10; --panel:#13131B; --panel2:#171722; --line:rgba(255,255,255,.08);
+    --text:#F4F4EF; --muted:#9A9AA8; --lime:#BFF747; --violet:#8B7CFF; --pink:#FF7AC6;
+    --ease:cubic-bezier(.22,1,.36,1); --r:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:
+    radial-gradient(900px 500px at 85% -10%, rgba(191,247,71,.14), transparent 60%),
+    radial-gradient(800px 500px at -10% 20%, rgba(139,124,255,.16), transparent 55%), var(--bg);
+    color:var(--text); -webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(16px);background:rgba(11,11,16,.72);border-bottom:1px solid var(--line)}
+  .nav-in{height:64px;display:flex;align-items:center;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.02em;font-size:19px}
+  .logo-mark{width:34px;height:34px;border-radius:10px;background:var(--lime);color:#111;display:grid;place-items:center;font-size:18px;box-shadow:0 8px 24px rgba(191,247,71,.35)}
+  .logo em{font-style:normal;color:var(--lime)}
+  .nav-links{margin-left:auto;display:flex;gap:22px;font-size:14px;color:var(--muted)}
+  .nav-links a{transition:color .2s var(--ease)}
+  .nav-links a:hover{color:var(--text)}
+  .join{margin-left:8px;background:var(--lime);color:#111;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;transition:transform .18s var(--ease), box-shadow .18s var(--ease)}
+  .join:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(191,247,71,.35)}
+  .join:active{transform:scale(.97)}
+  @media(max-width:720px){.nav-links{display:none}.join{margin-left:auto}}
+  /* hero */
+  .hero{padding:72px 0 28px;text-align:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12.5px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.5);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+  h1{font-size:clamp(44px,8vw,84px);line-height:.98;letter-spacing:-.04em;margin:22px 0 16px;font-weight:900}
+  h1 .grad{background:linear-gradient(90deg,var(--lime),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{max-width:620px;margin:0 auto;color:var(--muted);font-size:17px;line-height:1.65}
+  .cta{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+  .btn-primary{background:var(--lime);color:#111;font-weight:800;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;font-size:15px;transition:transform .18s var(--ease), box-shadow .18s var(--ease)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(191,247,71,.4)}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-ghost{background:transparent;color:var(--text);font-weight:700;padding:14px 24px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:15px;transition:all .18s var(--ease)}
+  .btn-ghost:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.04)}
+  .copied{color:var(--lime) !important;border-color:rgba(191,247,71,.5) !important}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:44px 0 12px}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:transform .25s var(--ease), border-color .25s var(--ease)}
+  .stat:hover{transform:translateY(-3px);border-color:rgba(191,247,71,.35)}
+  .stat .v{font-size:30px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat .l{color:var(--muted);font-size:12.5px;margin-top:4px;text-transform:uppercase;letter-spacing:.1em}
+  /* sections */
+  section{padding:44px 0 8px}
+  .sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+  h2{font-size:30px;letter-spacing:-.03em;margin:0}
+  .sec-head p{color:var(--muted);font-size:14px;margin:6px 0 0}
+  .tag{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);background:rgba(191,247,71,.1);border:1px solid rgba(191,247,71,.25);padding:6px 12px;border-radius:999px;white-space:nowrap}
+  .grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:12px}
+  @media(max-width:860px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:transform .25s var(--ease), border-color .25s var(--ease)}
+  .card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.16)}
+  /* leaderboard */
+  .row{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .rank{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:13px;background:var(--panel2);color:var(--muted)}
+  .rank-1{background:var(--lime);color:#111}.rank-2{background:#E8E8E0;color:#111}.rank-3{background:#E5B27A;color:#111}
+  .pname{font-weight:700;font-size:14.5px}.plevel{font-size:12px;color:var(--muted)}
+  .bar{height:6px;background:rgba(255,255,255,.07);border-radius:999px;margin-top:7px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--lime),var(--violet));transition:width 1.1s var(--ease)}
+  .xp{font-weight:800;font-variant-numeric:tabular-nums;font-size:14px}
+  .xp small{display:block;color:var(--muted);font-weight:500;font-size:11px;text-align:right}
+  /* voice channels */
+  .vc{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .vc:last-child{border-bottom:0}
+  .vc-icon{width:38px;height:38px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;font-size:17px}
+  .vc-name{font-weight:700;font-size:14.5px}.vc-live{font-size:12px;color:var(--muted)}
+  .live{margin-left:auto;font-size:11px;font-weight:800;color:#4ADE80;background:rgba(74,222,128,.12);padding:5px 10px;border-radius:999px}
+  .live.idle{color:var(--muted);background:rgba(255,255,255,.05)}
+  /* earn grid */
+  .earn{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:860px){.earn{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.earn{grid-template-columns:1fr}}
+  .earn .ic{font-size:26px;margin-bottom:12px}
+  .earn h3{margin:0 0 7px;font-size:16.5px}
+  .earn p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+  .earn .amt{display:inline-block;margin-top:12px;font-weight:900;color:var(--lime);background:rgba(191,247,71,.1);padding:5px 11px;border-radius:999px;font-size:12.5px}
+  /* rank ladder */
+  .ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  @media(max-width:860px){.ladder{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.ladder{grid-template-columns:1fr}}
+  .tier{text-align:center;padding:24px 14px}
+  .tier .gem{font-size:30px}
+  .tier h3{margin:10px 0 4px;font-size:16px}
+  .tier p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.55}
+  .tier.top{border-color:rgba(191,247,71,.45);background:linear-gradient(180deg,rgba(191,247,71,.09),var(--panel))}
+  /* rules */
+  .rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:860px){.rules{grid-template-columns:1fr}}
+  .rules li{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:8px}
+  .rules li b{color:var(--text)}
+  footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13px}
+  .foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+  .rise{animation:rise .7s var(--ease) both}
+  .rise2{animation:rise .7s var(--ease) .12s both}
+  .rise3{animation:rise .7s var(--ease) .24s both}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#"><span class="logo-mark">⚡</span>GRIND<em>XP</em></a>
+  <div class="nav-links"><a href="#ranks">Ranks</a><a href="#earn">Earn XP</a><a href="#voice">Voice</a><a href="#rules">Rules</a></div>
+  <button class="join" id="joinBtn" type="button">Join the server</button>
+</div></nav>
+
+<main class="wrap">
+  <header class="hero rise">
+    <span class="pill"><span class="dot"></span> Online now · active voice · chill + grind</span>
+    <h1>Talk. Game.<br/><span class="grad">Level up.</span></h1>
+    <p class="sub">A chill online gaming voice server where hanging out actually counts. Jump in voice, squad up, chat, farm XP — and climb from Bronze to Legend one session at a time.</p>
+    <div class="cta">
+      <button class="btn-primary" id="joinBtn2" type="button">Join GRINDXP →</button>
+      <a class="btn-ghost" href="#ranks">See the ranks</a>
+    </div>
+  </header>
+
+  <div class="stats rise2">
+    <div class="stat"><div class="v" data-count="2481">0</div><div class="l">Members</div></div>
+    <div class="stat"><div class="v" data-count="137">0</div><div class="l">Online now</div></div>
+    <div class="stat"><div class="v" data-count="42">0</div><div class="l">In voice</div></div>
+    <div class="stat"><div class="v"><span data-count="18340">0</span></div><div class="l">XP farmed today</div></div>
+  </div>
+
+  <section id="ranks">
+    <div class="sec-head"><div><h2>Leaderboard</h2><p>This week's top grinders — sample data, your name belongs here.</p></div><span class="tag">Season 3 · Live</span></div>
+    <div class="grid2">
+      <div class="card" id="board"></div>
+      <div class="card" id="voice">
+        <h3 style="margin:0 0 6px;font-size:17px">Voice channels</h3>
+        <p style="color:var(--muted);font-size:13px;margin:0 0 8px;line-height:1.6">Chill lounge for talking, grind rooms for ranked queues. Always someone online.</p>
+        <div class="vc"><span class="vc-icon">🎙️</span><div><div class="vc-name">Chill Lounge</div><div class="vc-live">Talking, music, late-night hangs</div></div><span class="live">18 live</span></div>
+        <div class="vc"><span class="vc-icon">🎮</span><div><div class="vc-name">Ranked Grind</div><div class="vc-live">Squad up, comms on, climb together</div></div><span class="live">11 live</span></div>
+        <div class="vc"><span class="vc-icon">🌙</span><div><div class="vc-name">Late Night Farm</div><div class="vc-live">Quiet XP farm + chill radio</div></div><span class="live">9 live</span></div>
+        <div class="vc"><span class="vc-icon">💬</span><div><div class="vc-name">Lobby / AFK Chill</div><div class="vc-live">Drop in, say hi, slow XP</div></div><span class="live idle">4 live</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="earn">
+    <div class="sec-head"><div><h2>How to farm XP</h2><p>Simple rules. No spam, no buy-to-win — time and good vibes earn ranks.</p></div><span class="tag">2× Boost weekends</span></div>
+    <div class="earn">
+      <div class="card"><div class="ic">🎙️</div><h3>Voice grinding</h3><p>Stay active in voice with your squad. Talking, shot-calling and staying engaged earns steady XP.</p><span class="amt">+10 XP / min</span></div>
+      <div class="card"><div class="ic">🎮</div><h3>Gaming sessions</h3><p>Queue ranked or casual with server members. Wins and assists tagged in events earn bonus XP.</p><span class="amt">+50 XP / session</span></div>
+      <div class="card"><div class="ic">💬</div><h3>Chatting</h3><p>Real conversation levels you up. Memes, clips and helping new members all count.</p><span class="amt">+2 XP / message</span></div>
+      <div class="card"><div class="ic">🌙</div><h3>Chill hangouts</h3><p>Late-night lounge, music rooms and movie nights. Slower, cosier XP — perfect for winding down.</p><span class="amt">+5 XP / min</span></div>
+      <div class="card"><div class="ic">🏆</div><h3>Events & tournaments</h3><p>Weekly custom lobbies, aim challenges and community games with big XP pots.</p><span class="amt">Up to +1,000 XP</span></div>
+      <div class="card"><div class="ic">🚀</div><h3>Server boost</h3><p>Boosters unlock a private lounge, coloured roles, and a permanent 1.5× XP boost in voice.</p><span class="amt">1.5× XP forever</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><h2>Rank ladder</h2><p>Every level unlocks roles, channel access and flex rights.</p></div></div>
+    <div class="ladder">
+      <div class="card tier"><div class="gem">🥉</div><h3>Bronze</h3><p>Level 1–9<br/>Just joined the grind</p></div>
+      <div class="card tier"><div class="gem">🥈</div><h3>Silver</h3><p>Level 10–24<br/>Regular in voice</p></div>
+      <div class="card tier"><div class="gem">🥇</div><h3>Gold</h3><p>Level 25–49<br/>Squad regular</p></div>
+      <div class="card tier"><div class="gem">💎</div><h3>Diamond</h3><p>Level 50–99<br/>Top-tier grinder</p></div>
+      <div class="card tier top"><div class="gem">👑</div><h3>Legend</h3><p>Level 100+<br/>Server royalty</p></div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="sec-head"><div><h2>Fair-play rules</h2><p>XP you keep is XP you earned.</p></div></div>
+    <div class="rules">
+      <div class="card"><ul style="margin:0;padding-left:18px">
+        <li><b>No AFK farming.</b> Voice XP needs activity — mods check idle accounts.</li>
+        <li><b>No spam.</b> Message XP is capped hourly so chatting ≠ flooding.</li>
+        <li><b>One account, one grind.</b> Alts don't earn ranks.</li>
+      </ul></div>
+      <div class="card"><ul style="margin:0;padding-left:18px">
+        <li><b>Respect the lounge.</b> Chill channels stay chill — keep comms clean in grind rooms.</li>
+        <li><b>Boosts help everyone.</b> Boost XP perks never replace earned levels.</li>
+        <li><b>Events are opt-in fun.</b> Join tournaments, farm bonus XP, repeat weekly.</li>
+      </ul></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap foot">
+  <span><b style="color:var(--text)">GRINDXP</b> · chill voice · gaming XP · level server · ranks</span>
+  <span>Replace the invite link with your real discord.gg invite before publishing.</span>
+</div></footer>
+
+<script>
+  // Sample leaderboard (replace with your bot's real XP data)
+  var players = [
+    {name:"NovaGrind", level:87, xp:48210, pct:96},
+    {name:"chill.exe", level:81, xp:41930, pct:88},
+    {name:"RankFarmer99", level:74, xp:36740, pct:79},
+    {name:"voxvibes", level:66, xp:29810, pct:68},
+    {name:"latenight_larry", level:59, xp:24460, pct:57}
+  ];
+  var board = document.getElementById('board');
+  players.forEach(function(p,i){
+    var row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<div class="rank rank-'+(i+1)+'">'+(i+1)+'</div>'
+      + '<div><div class="pname">'+p.name+'</div><div class="plevel">Level '+p.level+'</div>'
+      + '<div class="bar"><i data-w="'+p.pct+'"></i></div></div>'
+      + '<div class="xp">'+p.xp.toLocaleString()+'<small>XP</small></div>';
+    board.appendChild(row);
+  });
+  requestAnimationFrame(function(){
+    setTimeout(function(){
+      document.querySelectorAll('.bar i').forEach(function(b){ b.style.width = b.dataset.w + '%'; });
+    }, 150);
+  });
+  // Animated counters
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target = parseInt(el.dataset.count,10), start = null;
+    function tick(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts-start)/1100, 1);
+      el.textContent = Math.round(target * (1-Math.pow(1-p,3))).toLocaleString();
+      if(p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+  // Copy invite (placeholder — swap in your real invite)
+  var INVITE = 'https://discord.gg/your-invite';
+  function copyInvite(btn){
+    function done(){ var old = btn.textContent; btn.textContent = 'Invite copied ✓'; btn.classList.add('copied'); setTimeout(function(){ btn.textContent = old; btn.classList.remove('copied'); }, 1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(INVITE).then(done).catch(done); } else { done(); }
+  }
+  document.getElementById('joinBtn').addEventListener('click', function(){ copyInvite(this); });
+  document.getElementById('joinBtn2').addEventListener('click', function(){ copyInvite(this); });
+</script>
+</body>
+</html>
